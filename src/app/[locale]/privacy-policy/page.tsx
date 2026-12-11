@@ -1,3 +1,28 @@
+import type { Metadata } from "next";
+import { routing } from "@/i18n/routing";
+
+function localizePath(path: string, locale: string): string {
+  return locale === routing.defaultLocale && true ? path : `/${locale}${path}`;
+}
+
+function languageAlternates(path: string): Record<string, string> {
+  const base = "https://brushlandgame.wiki";
+  return { ...Object.fromEntries(routing.locales.map((locale) => [locale, base + localizePath(path, locale)])), "x-default": base + localizePath(path, routing.defaultLocale) };
+} 
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const canonical = localizePath("/privacy-policy", locale);
+  return {
+    title: "Privacy Policy | Brushland Game Wiki",
+    description: "Read how this fan wiki handles account privacy, technical analytics, advertising providers, and external services.",
+    alternates: {
+      canonical,
+      languages: languageAlternates("/privacy-policy"),
+    },
+  };
+}
+
 import { LegalPage } from "@/components/legal-page";
 
 export default function PrivacyPolicyPage() {
