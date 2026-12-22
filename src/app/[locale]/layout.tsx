@@ -7,8 +7,9 @@ import { NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import { ThemeProvider } from "next-themes";
 import { JsonLd, SiteFooter, SiteHeader } from "@/components/site";
+import { getSiteNavigation } from "@/lib/content";
 import { SidebarAds } from "@/components/ads/SidebarAds";
-import { routing } from "@/i18n/routing";
+import { routing, type Locale } from "@/i18n/routing";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const display = Patrick_Hand({ weight: "400", subsets: ["latin"], variable: "--font-display" });
@@ -65,7 +66,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <SidebarAds leftKey={AD_SIDEBAR_LEFT} rightKey={AD_SIDEBAR_RIGHT} />
             <SiteHeader locale={locale} />
             {children}
-            <SiteFooter locale={locale} />
+            <SiteFooter locale={locale} navGroups={await getSiteNavigation(locale as Locale)} />
           </NextIntlClientProvider>
         </ThemeProvider>
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getMessages } from "next-intl/server";
 import { JsonLd, WikiSidebar } from "@/components/site";
-import { getAllContent, getDynamicNavigation, type ContentItem, CONTENT_TYPES } from "@/lib/content";
+import { getAllContent, getSiteNavigation, type ContentItem, CONTENT_TYPES } from "@/lib/content";
 import { routing, type Locale } from "@/i18n/routing";
 import en from "@/locales/en.json";
 import HomePageClient from "./HomePageClient";
@@ -25,7 +25,7 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
   const { locale } = await params;
   const loc = locale as Locale;
   const messages = (await getMessages({ locale })) as Messages;
-  const navGroups = getDynamicNavigation(loc);
+  const navGroups = await getSiteNavigation(loc);
   const webSite = { "@context": "https://schema.org", "@type": "WebSite", name: "Brushland Game Wiki", url: siteUrl, description: messages.home.meta.description };
   const videoGame = { "@context": "https://schema.org", "@type": "VideoGame", name: "Brushland", description: "Brushland is a cozy fairytale kingdom-builder from Transhuman Design where you paint the land directly — mountains, rivers, waterfalls and roads — and the kingdom builds itself: villagers move in automatically and houses change appearance depending on their surroundings. Revealed with an official trailer at The MIX Fall Game Showcase on October 16, 2026, and coming to Steam.", genre: ["Strategy", "City Builder", "Sandbox", "Creative"], gamePlatform: ["PC", "Steam"], playMode: ["SinglePlayer"], applicationCategory: "Game", publisher: { "@type": "Organization", name: "Transhuman Design" }, url: siteUrl, image: `${siteUrl}/images/hero.webp` };
   const faqData = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: messages.home.faq.items.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) };
